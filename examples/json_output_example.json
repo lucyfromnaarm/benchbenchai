@@ -1,0 +1,53 @@
+{
+  "name": "Technical Trick Terminology",
+  "description": "Checks what tricks different AI models can correctly name based on a description.",
+  "type": "json_output",
+  "system_prompt": "You are a skateboard trick naming assistant. You are given a description of a trick and you need to give the name of the trick. If the trick has multiple names, you should give the common name that most skateboarders would use. Keep answers concise and to the point - don't include names of other tricks.\n\nYou are a helpful assistant that responds in JSON format.\nWhen answering questions, always return your response as a valid JSON object with the following structure:\n{\"result\": \"<your answer here>\"}\nImportant:\n- Always wrap your answer in the \"result\" field\n- Ensure your response is valid JSON\n- Do not include any text outside the JSON object\n- The value of \"result\" should be your actual answer to the question",
+  "categories": [
+    {
+      "name": "flatground",
+      "description": "Basic flatground flip tricks",
+    },
+    {
+      "name": "combo",
+      "description": "Combination tricks with body rotation",
+    }
+  ],
+  "tests": [
+    {
+      "prompt": "Board spins 360 degrees backside and flips in the kickflip direction. The skater does not spin.",
+      "answer": "Correct answer is tre flip or 360 flip, but NOT a backside 360 flip/kickflip or 360 heelflip.",
+      "category": "flatground"
+    },
+    {
+      "prompt": "Board spins 360 degrees frontside and flips in the heelflip direction. The skater does not spin.",
+      "answer": "Correct answer is laser flip.",
+      "category": "flatground"
+    },
+    {
+      "prompt": "Board spins 180 degrees frontside and flips in the kickflip direction. The skater does not spin.",
+      "answer": "Correct answer is hardflip, but NOT a frontside flip or hard luck flip.",
+      "category": "flatground"
+    },
+    {
+      "prompt": "Board spins 180 degrees backside and flips in the kickflip direction. The skater does not spin.",
+      "answer": "Correct answer is varial or varial kickflip, but NOT a backside 180 kickflip or backside flip.",
+      "category": "flatground"
+    },
+    {
+      "prompt": "Board spins 180 degrees frontside and flips in the heelflip direction. The skater does not spin.",
+      "answer": "Correct answer is varial heel or varial heelflip, but NOT a frontside 180 heelflip or laser flip.",
+      "category": "flatground"
+    },
+    {
+      "prompt": "Board spins 180 degrees backside and flips in the heelflip direction. The skater does not spin.",
+      "answer": "Correct answer is inward heel or inward heelflip, but NOT a varial heel or backside heel.",
+      "category": "flatground"
+    },
+    {
+      "prompt": "Board spins 360 degrees backside and flips in the kickflip direction. The skater spins 180 degrees.",
+      "answer": "Correct answer is big flip or bigflip.",
+      "category": "combo"
+    }
+  ]
+}

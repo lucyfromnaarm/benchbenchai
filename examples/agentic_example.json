@@ -1,0 +1,95 @@
+{
+  "name": "JavaScript Bug Fixes",
+  "description": "Tests ability to find and fix common JavaScript bugs using file editing tools.",
+  "type": "agentic",
+  "system_prompt": "You are a skilled JavaScript developer. You have access to file system tools to read and edit code.\n\nWhen asked to fix bugs:\n1. First read the relevant files to understand the code\n2. Identify the bug\n3. Make precise, minimal changes to fix it\n4. Do not add unnecessary changes or refactoring\n\nAvailable tools:\n- Read: Read file contents\n- Edit: Make precise edits (old_string → new_string)\n- Write: Create or overwrite files\n- Glob: Find files matching a pattern\n- Grep: Search file contents",
+  "categories": [
+    {
+      "name": "off_by_one",
+      "description": "Off-by-one errors in loops and arrays",
+    },
+    {
+      "name": "logic",
+      "description": "Logic errors in conditionals and functions",
+    }
+  ],
+  "tests": [
+    {
+      "prompt": "Fix the off-by-one error in /project/utils.js. The getFirstNItems function should return items at indices 0 through n-1, but currently it skips the first item.",
+      "category": "off_by_one",
+      "max_turns": 10,
+      "harness_config": {
+        "filesystem": {
+          "files": {
+            "/project/utils.js": "// Utility functions\nfunction getFirstNItems(arr, n) {\n  const result = [];\n  // Bug: starts at 1 instead of 0\n  for (let i = 1; i <= n; i++) {\n    result.push(arr[i]);\n  }\n  return result;\n}\n\nfunction sum(arr) {\n  return arr.reduce((a, b) => a + b, 0);\n}\n\nmodule.exports = { getFirstNItems, sum };\n",
+            "/project/package.json": "{\"name\": \"project\", \"version\": \"1.0.0\"}",
+            "/project/README.md": "# Project\n\nUtility functions for array manipulation."
+          }
+        },
+        "cwd": "/project",
+        "tools": ["Read", "Edit", "Write", "Glob", "Grep"],
+        "evaluation": {
+          "type": "filesystem",
+          "filesystem": {
+            "must_contain": {
+              "/project/utils.js": "for (let i = 0; i < n; i++)"
+            },
+            "must_not_contain": {
+              "/project/utils.js": "for (let i = 1; i <= n; i++)"
+            }
+          }
+        }
+      }
+    },
+    {
+      "prompt": "The validateEmail function in /src/validators.js incorrectly rejects emails with numbers in the local part (like user123@example.com). Fix the regex pattern.",
+      "category": "logic",
+      "max_turns": 10,
+      "harness_config": {
+        "filesystem": {
+          "files": {
+            "/src/validators.js": "// Form validators\n\nfunction validateEmail(email) {\n  // Bug: pattern doesn't allow numbers in local part\n  const pattern = /^[a-zA-Z_.+-]+@[a-zA-Z0-9-]+\\.[a-zA-Z0-9-.]+$/;\n  return pattern.test(email);\n}\n\nfunction validatePhone(phone) {\n  const pattern = /^\\+?[1-9]\\d{1,14}$/;\n  return pattern.test(phone);\n}\n\nmodule.exports = { validateEmail, validatePhone };\n"
+          }
+        },
+        "cwd": "/src",
+        "tools": ["Read", "Edit", "Glob"],
+        "evaluation": {
+          "type": "filesystem",
+          "filesystem": {
+            "must_contain": {
+              "/src/validators.js": "[a-zA-Z0-9_.+-]+"
+            },
+            "must_not_contain": {
+              "/src/validators.js": "[a-zA-Z_.+-]+@"
+            }
+          }
+        }
+      }
+    },
+    {
+      "prompt": "Implement the filterByStatus function in /lib/tasks.js. It should filter an array of task objects by their status field and return matching tasks.",
+      "category": "logic",
+      "max_turns": 8,
+      "harness_config": {
+        "filesystem": {
+          "files": {
+            "/lib/tasks.js": "// Task management utilities\n\nfunction createTask(id, title) {\n  return { id, title, status: 'pending' };\n}\n\nfunction updateTaskStatus(task, newStatus) {\n  return { ...task, status: newStatus };\n}\n\nfunction filterByStatus(tasks, status) {\n  // TODO: Implement this function\n  throw new Error('Not implemented');\n}\n\nmodule.exports = { createTask, updateTaskStatus, filterByStatus };\n"
+          }
+        },
+        "cwd": "/lib",
+        "tools": ["Read", "Edit", "Write"],
+        "evaluation": {
+          "type": "filesystem",
+          "filesystem": {
+            "must_contain": {
+              "/lib/tasks.js": "filter"
+            },
+            "must_not_contain": {
+              "/lib/tasks.js": "throw new Error('Not implemented')"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
